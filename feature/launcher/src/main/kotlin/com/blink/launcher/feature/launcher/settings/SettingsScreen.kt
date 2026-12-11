@@ -50,6 +50,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PanTool
@@ -78,8 +79,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
@@ -160,7 +159,7 @@ fun SettingsScreen(
     val settings = s ?: return
     val hidden by vm.hiddenApps.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    var category by rememberSaveable { mutableStateOf(SettingsCategory.Launch) }
+    var category by rememberSaveable { mutableStateOf<SettingsCategory?>(null) }
     var contactsGranted by remember { mutableStateOf(hasContacts(context)) }
     var callsGranted by remember { mutableStateOf(hasPermission(context, Manifest.permission.CALL_PHONE)) }
     var dotsGranted by remember { mutableStateOf(vm.dotsAccessGranted()) }
@@ -396,8 +395,8 @@ sealed interface SettingsEvent {
 /** Stateless Settings: one category at a time, bottom navigation between them. Previewable. */
 @Composable
 internal fun SettingsContent(
-    category: SettingsCategory,
-    onCategory: (SettingsCategory) -> Unit,
+    category: SettingsCategory?,
+    onCategory: (SettingsCategory?) -> Unit,
     onBack: () -> Unit,
     settings: BlinkSettings,
     hidden: List<App>,
@@ -416,7 +415,7 @@ internal fun SettingsContent(
         LegalDocument(title, asset, onDismiss = { legalDocument = null })
     }
     SettingsLayout(category, onCategory, onBack) { shown ->
-        Group(R.string.settings_group_launch, visible = shown == SettingsCategory.Launch) {
+        Group(null, visible = shown == SettingsCategory.Launch) {
             DropdownRow(
                 R.string.settings_arc_hold,
                 ArcHold.entries,
@@ -472,7 +471,7 @@ internal fun SettingsContent(
             ) { onEvent(SettingsEvent.ResetLearning) }
         }
 
-        Group(R.string.settings_group_home, visible = shown == SettingsCategory.Home) {
+        Group(null, visible = shown == SettingsCategory.Home) {
             DropdownRow(
                 R.string.settings_grid,
                 GridPreset.entries,
@@ -494,7 +493,7 @@ internal fun SettingsContent(
             )
         }
 
-        Group(R.string.settings_group_drawer, visible = shown == SettingsCategory.Home) {
+        Group(null, visible = shown == SettingsCategory.Drawer) {
             SwitchRow(
                 Icons.Rounded.Apps,
                 R.string.settings_drawer_transparent,
@@ -543,7 +542,7 @@ internal fun SettingsContent(
             }
         }
 
-        Group(R.string.settings_group_search, visible = shown == SettingsCategory.Search) {
+        Group(null, visible = shown == SettingsCategory.Search) {
             DropdownRow(
                 R.string.settings_auto_open,
                 AutoOpen.entries,
@@ -590,7 +589,7 @@ internal fun SettingsContent(
         }
 
         // Voice commands live on the round mic beside search; here only how speech is heard.
-        Group(R.string.voice_title, visible = shown == SettingsCategory.Search) {
+        Group(null, visible = shown == SettingsCategory.Voice) {
             Text(
                 stringResource(R.string.settings_voice_hint),
                 Modifier.padding(horizontal = BlinkTheme.tokens.spaceL, vertical = BlinkTheme.tokens.spaceM),
@@ -623,7 +622,7 @@ internal fun SettingsContent(
             }
         }
 
-        Group(R.string.settings_group_look, visible = shown == SettingsCategory.Look) {
+        Group(null, visible = shown == SettingsCategory.Look) {
             DropdownRow(
                 R.string.settings_theme,
                 ThemeMode.entries,
@@ -697,7 +696,7 @@ internal fun SettingsContent(
             }
         }
 
-        Group(R.string.settings_group_about, visible = shown == SettingsCategory.About) {
+        Group(null, visible = shown == SettingsCategory.About) {
             LanguageChoice()
             ClickRow(Icons.Rounded.Info, R.string.settings_privacy_policy, R.string.settings_privacy_policy_hint) {
                 legalDocument = "privacy.txt"
@@ -749,7 +748,6 @@ internal fun SettingsContent(
                 modifier = Modifier.padding(horizontal = BlinkTheme.tokens.spaceL, vertical = BlinkTheme.tokens.spaceS),
             )
         }
-        Spacer(Modifier.height(BlinkTheme.tokens.spaceXl))
     }
 }
 
@@ -1028,18 +1026,23 @@ private val PREVIEW_ICON = 32.dp
 /** A titled group of rows in one rounded card, as in Google's own settings. */
 @Composable
 private fun Group(
-    title: Int,
+    title: Int?,
     visible: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     if (!visible) return
     val tokens = BlinkTheme.tokens
-    Text(
-        stringResource(title),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = tokens.spaceXl, top = tokens.spaceXl, bottom = tokens.spaceS),
-    )
+    if (title != null) {
+        Text(
+            stringResource(title),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = tokens.spaceXl, top = tokens.spaceXl, bottom = tokens.spaceS),
+        )
+    } else {
+        // The page title already names the group: keep the gap, drop the repeated heading.
+        Spacer(Modifier.height(tokens.spaceS))
+    }
     Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = tokens.spaceL),
         shape = MaterialTheme.shapes.large,
@@ -1210,44 +1213,54 @@ private fun IconShape.labelRes(): Int =
         IconShape.RoundedSquare -> R.string.shape_rounded
     }
 
+/** The rows of the main Settings list, most used first, as in Android's own Settings. */
 internal enum class SettingsCategory(
     val label: Int,
+    val summary: Int,
     val icon: ImageVector,
 ) {
-    Launch(R.string.settings_group_launch, Icons.Rounded.TouchApp),
-    Home(R.string.settings_group_home, Icons.Rounded.Home),
-    Search(R.string.settings_group_search, Icons.Rounded.Search),
-    Look(R.string.settings_group_look, Icons.Rounded.Palette),
-    About(R.string.settings_group_about, Icons.Rounded.Info),
+    Home(R.string.settings_group_home, R.string.settings_home_summary, Icons.Rounded.Home),
+    Drawer(R.string.settings_group_drawer, R.string.settings_drawer_summary, Icons.Rounded.Apps),
+    Look(R.string.settings_group_look, R.string.settings_look_summary, Icons.Rounded.Palette),
+    Search(R.string.settings_group_search, R.string.settings_search_summary, Icons.Rounded.Search),
+    Launch(R.string.settings_group_launch, R.string.settings_launch_summary, Icons.Rounded.TouchApp),
+    Voice(R.string.voice_title, R.string.settings_voice_summary, Icons.Rounded.Mic),
+    About(R.string.settings_group_about, R.string.settings_about_summary, Icons.Rounded.Info),
 }
 
+/**
+ * The main list when [category] is null, otherwise that category's page. Back (arrow or system)
+ * on a page returns to the list; on the list it leaves Settings.
+ */
 @Composable
 internal fun SettingsLayout(
-    category: SettingsCategory,
-    onCategory: (SettingsCategory) -> Unit,
+    category: SettingsCategory?,
+    onCategory: (SettingsCategory?) -> Unit,
     onBack: () -> Unit,
     content: @Composable (SettingsCategory) -> Unit,
 ) {
-    FullScreenPage(R.string.edit_settings, onBack, bottomBar = {
-        NavigationBar {
-            SettingsCategory.entries.forEach { item ->
-                NavigationBarItem(
-                    selected = item == category,
-                    onClick = { onCategory(item) },
-                    icon = { Icon(item.icon, contentDescription = null) },
-                    label = { Text(stringResource(item.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                )
-            }
-        }
-    }) { padding ->
-        // Fade through between tabs; each tab gets its own scroll position.
+    BackHandler(enabled = category != null) { onCategory(null) }
+    val back = { if (category != null) onCategory(null) else onBack() }
+    FullScreenPage(category?.label ?: R.string.edit_settings, onBack = back) { padding ->
+        // Fade through between the list and a page; each gets its own scroll position.
         AnimatedContent(
             targetState = category,
             transitionSpec = { BlinkMotion.fadeThrough() },
             modifier = Modifier.fillMaxSize(),
-            label = "settings-tab",
+            label = "settings-page",
         ) { shown ->
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding)) { content(shown) }
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding)) {
+                if (shown == null) {
+                    Group(null) {
+                        SettingsCategory.entries.forEach { item ->
+                            ClickRow(item.icon, item.label, item.summary) { onCategory(item) }
+                        }
+                    }
+                } else {
+                    content(shown)
+                }
+                Spacer(Modifier.height(BlinkTheme.tokens.spaceXl))
+            }
         }
     }
 }
