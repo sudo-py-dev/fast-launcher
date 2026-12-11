@@ -52,10 +52,16 @@
     <string name="settings_launch_summary">Hold to open, touch feedback, left-handed</string>
     <string name="settings_voice_summary">Speech service, spoken voice</string>
     <string name="settings_about_summary">Language, backup, bug reports, version</string>
+    <string name="settings_group_advanced">Advanced</string>
+    <string name="settings_group_backup">Backup</string>
+    <string name="settings_group_support">Support</string>
+    <string name="settings_group_legal">Legal</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_version_value">%1$s (beta)</string>
     <string name="settings_left_handed">Left-handed</string>
     <string name="settings_left_handed_hint">Mirror the arc and move the letter rail to the left edge</string>
     <string name="settings_reset_learning">Reset learning</string>
-    <string name="settings_reset_learning_hint">Forget launches and search picks; suggestions start over</string>
+    <string name="settings_reset_learning_hint">Suggestions start over</string>
     <string name="settings_reset_confirm">Blink AI will forget what it learned about your launches. Pins, hidden apps and home stay as they are.</string>
     <string name="settings_grid">Home grid</string>
     <string name="grid_comfortable">Comfortable</string>
@@ -64,7 +70,7 @@
     <string name="settings_contacts">Contacts in search</string>
     <string name="settings_contacts_hint">Call or message people from the search box</string>
     <string name="settings_call_directly">Call without the dialer</string>
-    <string name="settings_call_directly_hint">Allow Blink AI to place calls directly; otherwise the dialer opens pre-filled</string>
+    <string name="settings_call_directly_hint">Otherwise the dialer opens with the number</string>
     <string name="settings_theme">Theme</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
@@ -75,10 +81,10 @@
     <string name="shape_squircle">Squircle</string>
     <string name="shape_rounded">Rounded</string>
     <string name="settings_dots">Notification dots</string>
-    <string name="settings_dots_hint">Optional notification access uses app identifiers and notification times for dots and suggestions, including while Blink AI is in the background. Notification text is not used; data stays on this device.</string>
+    <string name="settings_dots_hint">Uses notification access. Only which app notified and when, never the text.</string>
     <string name="settings_hidden_apps">Hidden apps</string>
     <string name="settings_unhide">Unhide</string>
-    <string name="settings_about_body">Blink AI learns on this device and has no Internet permission. Optional phone speech services and actions in other apps follow their providers’ privacy policies.</string>
+    <string name="settings_about_body">Blink AI learns on this phone and has no Internet permission.</string>
     <string name="onboarding_step">Step %1$d of %2$d</string>
     <string name="onboarding_home_title">Make Blink AI your home</string>
     <string name="onboarding_home_body">Blink AI opens apps in one touch from the home screen, so it needs to be your default home app.</string>
@@ -169,7 +175,7 @@
     <string name="search_setting_panel">Quick panel, opens over home</string>
     <string name="chip_notifications">Notifications</string>
     <string name="settings_auto_open">Open while typing</string>
-    <string name="settings_auto_open_hint">After a short pause, open a clear app match. Learned mode shares choices between prefixes of three or more letters and learns an app preference after two consistent picks. Contact cards need stronger evidence; contacts never call automatically.</string>
+    <string name="settings_auto_open_hint">After a short pause, open a clear match</string>
     <string name="option_off">Off</string>
     <string name="option_single_match">One app</string>
     <string name="option_learned">Learned</string>
@@ -180,7 +186,6 @@
     <string name="option_normal">Normal</string>
     <string name="option_relaxed">Relaxed</string>
     <string name="settings_haptics">Touch feedback</string>
-    <string name="settings_haptics_hint">Vibrate gently when selecting apps and letters</string>
     <string name="voice_title">Voice commands</string>
     <string name="voice_listening">Listening… Say one command.</string>
     <string name="voice_working">Finding matches…</string>
@@ -202,9 +207,8 @@
     <string name="voice_speech_settings_hint">Choose the speech service and download offline languages</string>
     <string name="voice_speech_settings">Speech settings</string>
     <string name="voice_action_failed">This action could not open. The app or system page may be unavailable.</string>
-    <string name="settings_voice_hint">Tap the mic beside search to open apps, call or message people, set alarms and timers, or reach settings. Commands are understood on this phone.</string>
     <string name="voice_device_mode">Use the phone speech service</string>
-    <string name="voice_device_mode_hint">More languages, but audio may be sent online. Off: speech is heard by an offline model on this phone.</string>
+    <string name="voice_device_mode_hint">More languages, but audio may be sent online</string>
     <string name="voice_device_unavailable">No speech service is available. Enable a speech recognition service in device settings.</string>
     <string name="voice_device_language_missing">The speech service does not support this language. Choose another service in Speech settings.</string>
     <string name="voice_network_failed">The speech service could not connect. Check the connection, or turn off the phone speech service in Blink AI settings to use an offline model.</string>
@@ -234,7 +238,7 @@
     <string name="icon_style_find_more">Find icon packs on Google Play</string>
     <string name="arc_home_options">Release for widgets &amp; wallpaper</string>
     <string name="settings_edit_home">Edit home screen</string>
-    <string name="settings_edit_home_hint">Widgets, wallpaper and pages. On home: hold still, or pinch in</string>
+    <string name="settings_edit_home_hint">Widgets, wallpaper and pages</string>
     <string name="settings_group_drawer">App drawer</string>
     <string name="settings_drawer_layout">Layout</string>
     <string name="layout_list">List</string>
@@ -258,10 +262,8 @@
     <string name="search_best_match">Best match</string>
     <string name="search_no_local_results">No local matches. Try another name or search the web.</string>
     <string name="settings_drawer_transparent">Transparent app drawer</string>
-    <string name="settings_drawer_transparent_hint">Show the wallpaper behind the app drawer</string>
     <string name="onboarding_drawer_title">Your app drawer</string>
     <string name="onboarding_drawer_body">Swipe up on home to open it. Pick how your apps are laid out; you can change it later from the drawer’s ⋮ menu.</string>
-    <string name="settings_beta_body">Version %1$s (beta). Voice commands are understood by an on-device model that is still being improved. Calls and messages always wait for your tap.</string>
     <string name="voice_confirm_selfie">Open the front camera?</string>
     <string name="voice_confirm_photo">Open the camera to take a photo?</string>
     <string name="voice_confirm_video">Open the camera to record video?</string>
@@ -346,10 +348,7 @@
     <string name="voice_reply_name">I’m Blink AI, your phone’s launcher assistant.</string>
     <string name="voice_reply_help">You can ask me to open an app, call someone, set a timer, check the time, or play music. What would you like to do?</string>
     <string name="settings_privacy_policy">Privacy policy</string>
-    <string name="settings_privacy_policy_hint">Data use, permissions, retention and deletion</string>
     <string name="settings_app_license">App license</string>
-    <string name="settings_app_license_hint">Proprietary · All rights reserved</string>
     <string name="settings_third_party">Third-party notices</string>
-    <string name="settings_third_party_hint">Library licenses and v12 model dataset attribution</string>
     <string name="settings_support_contact">Blink AI support and privacy: sudopydev@gmail.com</string>
 </resources>

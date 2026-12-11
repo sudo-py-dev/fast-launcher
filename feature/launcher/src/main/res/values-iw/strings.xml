@@ -52,10 +52,16 @@
     <string name="settings_launch_summary">משך לחיצה, משוב מגע, שמאליים</string>
     <string name="settings_voice_summary">שירות הדיבור, קול הדיבור</string>
     <string name="settings_about_summary">שפה, גיבוי, דוחות תקלות, גרסה</string>
+    <string name="settings_group_advanced">מתקדם</string>
+    <string name="settings_group_backup">גיבוי</string>
+    <string name="settings_group_support">תמיכה</string>
+    <string name="settings_group_legal">מידע משפטי</string>
+    <string name="settings_version">גרסה</string>
+    <string name="settings_version_value">‏%1$s (בטא)</string>
     <string name="settings_left_handed">שמאליים</string>
     <string name="settings_left_handed_hint">היפוך הקשת והעברת פס האותיות לקצה השמאלי</string>
     <string name="settings_reset_learning">איפוס הלמידה</string>
-    <string name="settings_reset_learning_hint">מחיקת היסטוריית הפתיחות והבחירות בחיפוש; ההצעות מתחילות מחדש</string>
+    <string name="settings_reset_learning_hint">ההצעות מתחילות מחדש</string>
     <string name="settings_reset_confirm">‏Blink AI ישכח את מה שלמד על הפתיחות שלך. הצמדות, אפליקציות מוסתרות ומסך הבית יישארו כמו שהם.</string>
     <string name="settings_grid">רשת מסך הבית</string>
     <string name="grid_comfortable">מרווחת</string>
@@ -64,7 +70,7 @@
     <string name="settings_contacts">אנשי קשר בחיפוש</string>
     <string name="settings_contacts_hint">שיחה או הודעה לאנשים ישירות מתיבת החיפוש</string>
     <string name="settings_call_directly">שיחה בלי החייגן</string>
-    <string name="settings_call_directly_hint">לאפשר ל-Blink AI לחייג ישירות; אחרת החייגן נפתח עם המספר</string>
+    <string name="settings_call_directly_hint">אחרת החייגן נפתח עם המספר</string>
     <string name="settings_theme">ערכת נושא</string>
     <string name="theme_system">מערכת</string>
     <string name="theme_light">בהירה</string>
@@ -75,10 +81,10 @@
     <string name="shape_squircle">ריבוע מעוגל</string>
     <string name="shape_rounded">פינות מעוגלות</string>
     <string name="settings_dots">נקודות התראה</string>
-    <string name="settings_dots_hint">גישה אופציונלית להתראות משתמשת במזהי אפליקציות ובזמני התראות לנקודות ולהצעות, גם ברקע. אין שימוש בטקסט ההתראות; הנתונים נשארים במכשיר.</string>
+    <string name="settings_dots_hint">משתמש בגישה להתראות. רק איזו אפליקציה שלחה התראה ומתי, אף פעם לא הטקסט.</string>
     <string name="settings_hidden_apps">אפליקציות מוסתרות</string>
     <string name="settings_unhide">ביטול הסתרה</string>
-    <string name="settings_about_body">Blink AI לומד במכשיר הזה ואין לו הרשאת אינטרנט. שירותי דיבור אופציונליים ופעולות באפליקציות אחרות כפופים למדיניות הפרטיות של הספקים שלהם.</string>
+    <string name="settings_about_body">‏Blink AI לומד בטלפון הזה ואין לו הרשאת אינטרנט.</string>
     <string name="onboarding_step">שלב %1$d מתוך %2$d</string>
     <string name="onboarding_home_title">הגדרת Blink AI כמסך הבית</string>
     <string name="onboarding_home_body">‏Blink AI פותח אפליקציות בנגיעה אחת ממסך הבית, ולכן הוא צריך להיות אפליקציית הבית שלך.</string>
@@ -171,7 +177,7 @@
     <string name="search_setting_panel">חלונית מהירה, נפתחת מעל מסך הבית</string>
     <string name="chip_notifications">התראות</string>
     <string name="settings_auto_open">פתיחה בזמן הקלדה</string>
-    <string name="settings_auto_open_hint">לאחר הפסקה קצרה תיפתח אפליקציה שמתאימה בבירור. במצב למידה, תחיליות באורך שלוש אותיות ומעלה חולקות בחירות, והעדפה לאפליקציה נלמדת אחרי שתי בחירות עקביות. לכרטיסי אנשי קשר נדרשת ודאות גבוהה יותר; לא תתבצע שיחה אוטומטית.</string>
+    <string name="settings_auto_open_hint">אחרי הפסקה קצרה, פתיחה של התאמה ברורה</string>
     <string name="option_off">כבוי</string>
     <string name="option_single_match">יישום יחיד</string>
     <string name="option_learned">למידה</string>
@@ -182,7 +188,6 @@
     <string name="option_normal">רגיל</string>
     <string name="option_relaxed">ארוך</string>
     <string name="settings_haptics">משוב מגע</string>
-    <string name="settings_haptics_hint">רטט עדין בבחירת יישומים ואותיות</string>
     <string name="voice_title">פקודות קוליות</string>
     <string name="voice_listening">מקשיב… אמור פקודה אחת.</string>
     <string name="voice_working">מחפש התאמות…</string>
@@ -204,9 +209,8 @@
     <string name="voice_speech_settings_hint">בחירת שירות הדיבור והורדת שפות לא מקוונות</string>
     <string name="voice_speech_settings">הגדרות דיבור</string>
     <string name="voice_action_failed">לא ניתן לפתוח את הפעולה. ייתכן שהיישום או דף המערכת אינם זמינים.</string>
-    <string name="settings_voice_hint">הקש על המיקרופון שליד החיפוש כדי לפתוח יישומים, להתקשר או לשלוח הודעה, לכוון שעון מעורר וטיימר או להגיע להגדרות. הפקודות מפוענחות בטלפון עצמו.</string>
     <string name="voice_device_mode">שימוש בשירות הדיבור של הטלפון</string>
-    <string name="voice_device_mode_hint">שפות נוספות, אך ייתכן שהשמע יישלח לאינטרנט. כבוי: הדיבור מזוהה במודל לא מקוון בטלפון.</string>
+    <string name="voice_device_mode_hint">שפות נוספות, אבל ייתכן שהשמע יישלח לאינטרנט</string>
     <string name="voice_device_unavailable">אין שירות דיבור זמין. אפשר שירות זיהוי דיבור בהגדרות המכשיר.</string>
     <string name="voice_device_language_missing">שירות הדיבור אינו תומך בשפה זו. בחר שירות אחר בהגדרות הדיבור.</string>
     <string name="voice_network_failed">שירות הדיבור לא הצליח להתחבר. בדוק את החיבור, או כבה את שירות הדיבור של הטלפון בהגדרות Blink AI כדי להשתמש במודל לא מקוון.</string>
@@ -237,7 +241,7 @@
     <string name="icon_style_find_more">חיפוש חבילות סמלים ב-Google Play</string>
     <string name="arc_home_options">שחרור לווידג׳טים ולטפט</string>
     <string name="settings_edit_home">עריכת מסך הבית</string>
-    <string name="settings_edit_home_hint">ווידג׳טים, טפט ועמודים. במסך הבית: החזקה ללא תזוזה, או צביטה פנימה</string>
+    <string name="settings_edit_home_hint">ווידג׳טים, טפט ועמודים</string>
     <string name="settings_group_drawer">מגירת האפליקציות</string>
     <string name="settings_drawer_layout">פריסה</string>
     <string name="layout_list">רשימה</string>
@@ -261,10 +265,8 @@
     <string name="search_best_match">ההתאמה הטובה ביותר</string>
     <string name="search_no_local_results">לא נמצאו תוצאות במכשיר. נסו שם אחר או חפשו באינטרנט.</string>
     <string name="settings_drawer_transparent">מגירת אפליקציות שקופה</string>
-    <string name="settings_drawer_transparent_hint">הצגת הטפט מאחורי מגירת האפליקציות</string>
     <string name="onboarding_drawer_title">מגירת האפליקציות</string>
     <string name="onboarding_drawer_body">מחליקים למעלה במסך הבית כדי לפתוח אותה. בוחרים איך האפליקציות יוצגו; אפשר לשנות אחר כך מתפריט ⋮ במגירה.</string>
-    <string name="settings_beta_body">‏גרסה %1$s (בטא). פקודות קוליות מפוענחות במודל שרץ במכשיר ועדיין משתפר. שיחות והודעות תמיד ממתינות להקשה שלך.</string>
     <string name="voice_confirm_selfie">לפתוח את המצלמה הקדמית?</string>
     <string name="voice_confirm_photo">לפתוח את המצלמה לצילום תמונה?</string>
     <string name="voice_confirm_video">לפתוח את המצלמה לצילום וידאו?</string>
@@ -350,10 +352,7 @@
     <string name="voice_reply_name">אני Blink AI, העוזר של מסך הבית שלך.</string>
     <string name="voice_reply_help">אפשר לבקש לפתוח אפליקציה, להתקשר למישהו, להפעיל טיימר, לבדוק מה השעה או לנגן מוזיקה. מה תרצה לעשות?</string>
     <string name="settings_privacy_policy">מדיניות פרטיות</string>
-    <string name="settings_privacy_policy_hint">שימוש בנתונים, הרשאות, שמירה ומחיקה</string>
     <string name="settings_app_license">רישיון האפליקציה</string>
-    <string name="settings_app_license_hint">רישיון קנייני · כל הזכויות שמורות</string>
     <string name="settings_third_party">רישיונות צד שלישי</string>
-    <string name="settings_third_party_hint">רישיונות ספריות וייחוס נתוני האימון של מודל v12</string>
     <string name="settings_support_contact">תמיכה ופרטיות של Blink AI: sudopydev@gmail.com</string>
 </resources>

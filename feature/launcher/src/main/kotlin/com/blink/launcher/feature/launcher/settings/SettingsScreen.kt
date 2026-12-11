@@ -435,7 +435,7 @@ internal fun SettingsContent(
             SwitchRow(
                 Icons.Rounded.Vibration,
                 R.string.settings_haptics,
-                R.string.settings_haptics_hint,
+                null,
                 settings.haptics,
             ) { value ->
                 onUpdate { it.copy(haptics = value) }
@@ -453,6 +453,9 @@ internal fun SettingsContent(
                 R.string.settings_usage,
                 if (status.usageOn) R.string.settings_usage_on else R.string.settings_usage_off,
             ) { onEvent(SettingsEvent.OpenUsageAccess) }
+        }
+
+        Group(R.string.settings_group_advanced, visible = shown == SettingsCategory.Launch) {
             ClickRow(
                 Icons.Rounded.AutoAwesome,
                 R.string.settings_learned,
@@ -497,7 +500,7 @@ internal fun SettingsContent(
             SwitchRow(
                 Icons.Rounded.Apps,
                 R.string.settings_drawer_transparent,
-                R.string.settings_drawer_transparent_hint,
+                null,
                 settings.drawerTransparent,
             ) { value -> onUpdate { it.copy(drawerTransparent = value) } }
             Choice(
@@ -525,7 +528,7 @@ internal fun SettingsContent(
             SwitchRow(
                 Icons.Rounded.Keyboard,
                 R.string.settings_keyboard_on_open,
-                R.string.settings_keyboard_on_open_hint,
+                null,
                 settings.keyboardOnOpen,
             ) { value ->
                 onUpdate { it.copy(keyboardOnOpen = value) }
@@ -590,12 +593,6 @@ internal fun SettingsContent(
 
         // Voice commands live on the round mic beside search; here only how speech is heard.
         Group(null, visible = shown == SettingsCategory.Voice) {
-            Text(
-                stringResource(R.string.settings_voice_hint),
-                Modifier.padding(horizontal = BlinkTheme.tokens.spaceL, vertical = BlinkTheme.tokens.spaceM),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
             SwitchRow(
                 Icons.Rounded.RecordVoiceOver,
                 R.string.voice_device_mode,
@@ -698,26 +695,31 @@ internal fun SettingsContent(
 
         Group(null, visible = shown == SettingsCategory.About) {
             LanguageChoice()
-            ClickRow(Icons.Rounded.Info, R.string.settings_privacy_policy, R.string.settings_privacy_policy_hint) {
-                legalDocument = "privacy.txt"
-            }
-            ClickRow(Icons.Rounded.Info, R.string.settings_app_license, R.string.settings_app_license_hint) {
-                legalDocument = "app-license.txt"
-            }
-            ClickRow(Icons.Rounded.Info, R.string.settings_third_party, R.string.settings_third_party_hint) {
-                legalDocument = "third-party.txt"
-            }
-            Text(
-                stringResource(R.string.settings_support_contact),
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(horizontal = BlinkTheme.tokens.spaceL, vertical = BlinkTheme.tokens.spaceS),
+            val version =
+                LocalContext.current.let { context ->
+                    remember(
+                        context,
+                    ) { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() }
+                }
+            ClickRow(
+                Icons.Rounded.Info,
+                R.string.settings_version,
+                null,
+                value = stringResource(R.string.settings_version_value, version.orEmpty()),
+                onClick = null,
             )
+        }
+
+        Group(R.string.settings_group_backup, visible = shown == SettingsCategory.About) {
             ClickRow(Icons.Rounded.Backup, R.string.settings_backup, R.string.settings_backup_hint) {
                 onEvent(SettingsEvent.Backup)
             }
             ClickRow(Icons.Rounded.SettingsBackupRestore, R.string.settings_restore, R.string.settings_restore_hint) {
                 onEvent(SettingsEvent.Restore)
             }
+        }
+
+        Group(R.string.settings_group_support, visible = shown == SettingsCategory.About) {
             ClickRow(
                 Icons.Rounded.BugReport,
                 R.string.settings_crash_log,
@@ -729,23 +731,24 @@ internal fun SettingsContent(
             ) {
                 onEvent(SettingsEvent.OpenBugReports)
             }
-            val version =
-                LocalContext.current.let { context ->
-                    remember(
-                        context,
-                    ) { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() }
-                }
             Text(
-                stringResource(R.string.settings_beta_body, version.orEmpty()),
+                stringResource(R.string.settings_support_contact),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = BlinkTheme.tokens.spaceL, vertical = BlinkTheme.tokens.spaceS),
             )
+        }
+
+        Group(R.string.settings_group_legal, visible = shown == SettingsCategory.About) {
+            ClickRow(Icons.Rounded.Info, R.string.settings_privacy_policy, null) { legalDocument = "privacy.txt" }
+            ClickRow(Icons.Rounded.Info, R.string.settings_app_license, null) { legalDocument = "app-license.txt" }
+            ClickRow(Icons.Rounded.Info, R.string.settings_third_party, null) { legalDocument = "third-party.txt" }
+        }
+        if (shown == SettingsCategory.About) {
             Text(
                 stringResource(R.string.settings_about_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = BlinkTheme.tokens.spaceL, vertical = BlinkTheme.tokens.spaceS),
+                modifier = Modifier.padding(horizontal = BlinkTheme.tokens.spaceXl, vertical = BlinkTheme.tokens.spaceL),
             )
         }
     }
@@ -1062,7 +1065,7 @@ private fun RowIcon(icon: ImageVector) {
 private fun SwitchRow(
     icon: ImageVector,
     title: Int,
-    hint: Int,
+    hint: Int?,
     checked: Boolean,
     onChange: (Boolean) -> Unit,
 ) {
@@ -1076,11 +1079,13 @@ private fun SwitchRow(
         RowIcon(icon)
         Column(Modifier.weight(1f)) {
             Text(stringResource(title), style = MaterialTheme.typography.bodyLarge)
-            Text(
-                stringResource(hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (hint != null) {
+                Text(
+                    stringResource(hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
         Spacer(Modifier.width(BlinkTheme.tokens.spaceM))
         Switch(checked = checked, onCheckedChange = null)
@@ -1093,12 +1098,12 @@ private fun ClickRow(
     title: Int,
     hint: Int?,
     value: String? = null,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
 ) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = BlinkTheme.tokens.spaceL, vertical = BlinkTheme.tokens.spaceM),
         verticalAlignment = Alignment.CenterVertically,
     ) {
