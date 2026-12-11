@@ -104,7 +104,7 @@
     <string name="onboarding_start">מתחילים</string>
     <string name="home_arc_hint">לחיצה ארוכה והחלקה לאפליקציה · החזקה ללא תזוזה לווידג׳טים</string>
     <string name="usage_reask_title">לאפשר ל-Blink AI ללמוד מכל הפתיחות?</string>
-    <string name="usage_reask_body">כרגע הוא לומד רק מאפליקציות שנפתחו דרכו. גישה לנתוני שימוש מוסיפה פתיחות מהתראות ומאפליקציות אחרות; המידע לא יוצא מהמכשיר.</string>
+    <string name="usage_reask_body">גישה לנתוני שימוש מאפשרת לו ללמוד גם מאפליקציות שנפתחות במקום אחר, והמידע נשאר בטלפון.</string>
     <string name="usage_reask_no">לא עכשיו</string>
     <string name="usage_reask_yes">אישור</string>
     <string name="drawer_private">פרטי</string>

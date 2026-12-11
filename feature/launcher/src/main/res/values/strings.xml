@@ -104,7 +104,7 @@
     <string name="onboarding_start">Start</string>
     <string name="home_arc_hint">Hold anywhere and glide to an app · hold still for widgets</string>
     <string name="usage_reask_title">Let Blink AI learn from all your launches?</string>
-    <string name="usage_reask_body">Right now it only learns from apps opened in Blink AI. Usage access adds launches from notifications and other apps; it never leaves this device.</string>
+    <string name="usage_reask_body">Usage access lets it learn from apps you open elsewhere too, and it stays on this phone.</string>
     <string name="usage_reask_no">Not now</string>
     <string name="usage_reask_yes">Allow</string>
     <string name="drawer_private">Private</string>
