@@ -85,15 +85,14 @@
     <string name="settings_hidden_apps">אפליקציות מוסתרות</string>
     <string name="settings_unhide">ביטול הסתרה</string>
     <string name="settings_about_body">‏Blink AI לומד בטלפון הזה ואין לו הרשאת אינטרנט.</string>
-    <string name="onboarding_step">שלב %1$d מתוך %2$d</string>
     <string name="onboarding_home_title">הגדרת Blink AI כמסך הבית</string>
     <string name="onboarding_home_body">‏Blink AI פותח אפליקציות בנגיעה אחת ממסך הבית, ולכן הוא צריך להיות אפליקציית הבית שלך.</string>
     <string name="onboarding_home_done">זהו. Blink AI הוא אפליקציית הבית שלך.</string>
     <string name="onboarding_usage_title">הצעות טובות יותר מהיום הראשון</string>
-    <string name="onboarding_usage_body">אופציונלי: גישה לנתוני שימוש מאפשרת ל-Blink AI ללמוד גם מאפליקציות שנפתחות מחוץ לו, למשל מהתראות. הכול נשאר במכשיר.</string>
+    <string name="onboarding_usage_body">אופציונלי: Blink AI ילמד גם מאפליקציות שנפתחות מחוץ לו. הכול נשאר בטלפון.</string>
     <string name="onboarding_usage_action">פתיחת הגישה לנתוני שימוש</string>
     <string name="onboarding_assistant_title">Blink AI בתור העוזר שלך</string>
-    <string name="onboarding_assistant_body">אופציונלי: לוחצים לחיצה ארוכה על כפתור ההפעלה בכל אפליקציה ואומרים פקודה, כמו „להתקשר לאמא” או „טיימר 5 דקות”. כשהטלפון נעול, Blink AI מבקש לבטל את הנעילה קודם.</string>
+    <string name="onboarding_assistant_body">אופציונלי: לוחצים לחיצה ארוכה על כפתור ההפעלה בכל אפליקציה ואומרים פקודה, כמו „להתקשר לאמא”.</string>
     <string name="onboarding_assistant_how">במסך הבא, מקישים על „אפליקציית עוזר דיגיטלי” ובוחרים ב-Blink AI.</string>
     <string name="onboarding_assistant_action">פתיחת הגדרות העוזר</string>
     <string name="onboarding_assistant_done">זהו. Blink AI הוא העוזר שלך. לחיצה ארוכה על כפתור ההפעלה כדי לנסות.</string>
@@ -182,7 +181,6 @@
     <string name="option_single_match">יישום יחיד</string>
     <string name="option_learned">למידה</string>
     <string name="settings_keyboard_on_open">פתיחת המקלדת</string>
-    <string name="settings_keyboard_on_open_hint">הצגת המקלדת בעת פתיחת מגירת היישומים</string>
     <string name="settings_arc_hold">משך לחיצה להצעות</string>
     <string name="option_quick">קצר</string>
     <string name="option_normal">רגיל</string>
@@ -266,7 +264,7 @@
     <string name="search_no_local_results">לא נמצאו תוצאות במכשיר. נסו שם אחר או חפשו באינטרנט.</string>
     <string name="settings_drawer_transparent">מגירת אפליקציות שקופה</string>
     <string name="onboarding_drawer_title">מגירת האפליקציות</string>
-    <string name="onboarding_drawer_body">מחליקים למעלה במסך הבית כדי לפתוח אותה. בוחרים איך האפליקציות יוצגו; אפשר לשנות אחר כך מתפריט ⋮ במגירה.</string>
+    <string name="onboarding_drawer_body">מחליקים למעלה במסך הבית כדי לפתוח אותה. אפשר לשנות אחר כך בהגדרות.</string>
     <string name="voice_confirm_selfie">לפתוח את המצלמה הקדמית?</string>
     <string name="voice_confirm_photo">לפתוח את המצלמה לצילום תמונה?</string>
     <string name="voice_confirm_video">לפתוח את המצלמה לצילום וידאו?</string>
