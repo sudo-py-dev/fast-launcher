@@ -1,4 +1,4 @@
-Blink AI — Third-party notices
+fast-launcher — Third-party notices
 
 The following components retain their own licenses. This inventory includes release runtime dependencies; some code may be removed by release shrinking.
 
@@ -11397,7 +11397,7 @@ Copyright Amazon.com Inc. or its affiliates.
 MASSIVE: A 1M-Example Multilingual Natural Language Understanding Dataset with 51 Typologically-Diverse Languages (FitzGerald et al., 2022).
 Source: https://github.com/alexa/massive
 License: Creative Commons Attribution 4.0 International.
-The v12 command model was trained using synthetic examples and adapted MASSIVE examples (intent/entity mapping and filtering). Amazon does not endorse Blink AI. Dataset licensing does not change the proprietary license of the original app code.
+The v12 command model was trained using synthetic examples and adapted MASSIVE examples (intent/entity mapping and filtering). Amazon does not endorse fast-launcher. Dataset licensing does not change the proprietary license of the original app code.
 
 Copyright Amazon.com Inc. or its affiliates.
 

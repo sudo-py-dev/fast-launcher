@@ -66,7 +66,7 @@ android {
                 manifestPlaceholders["blinkDebugComponentsEnabled"] = "false"
                 applicationIdSuffix = ".preview"
                 versionNameSuffix = "-preview"
-                manifestPlaceholders["blinkAppLabel"] = "Blink AI Preview"
+                manifestPlaceholders["blinkAppLabel"] = "fast-launcher Preview"
             }
             // en-XA / ar-XB pseudolocales catch truncation and RTL bugs before translators do.
             isPseudoLocalesEnabled = true

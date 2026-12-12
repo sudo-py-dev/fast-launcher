@@ -1,6 +1,6 @@
-# Developing Blink AI
+# Developing fast-launcher
 
-Blink AI is written in Kotlin with Jetpack Compose. GitHub Actions (`build.yml`) runs the audit, formatting, lint,
+fast-launcher is written in Kotlin with Jetpack Compose. GitHub Actions (`build.yml`) runs the audit, formatting, lint,
 tests, screenshot checks and a release build.
 
 ## Requirements
@@ -20,7 +20,7 @@ tests, screenshot checks and a release build.
 ./gradlew assembleRelease bundleRelease  # signed when keystore.properties exists
 ```
 
-A phone with a release-signed Blink AI cannot accept a debug-signed update under the same
+A phone with a release-signed fast-launcher cannot accept a debug-signed update under the same
 package name. With the local release key configured, use `./gradlew :app:installRelease` to
 update it while keeping launcher data. Use the same signing key as the installed build.
 

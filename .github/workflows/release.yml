@@ -1,7 +1,7 @@
 name: Release
 
 # Push a tag like v0.0.1 to build signed release APKs and publish them as a GitHub release:
-# Blink-AI-<version>-<abi>.apk for each CPU type and Blink-AI-<version>.apk (universal), each with
+# fast-launcher-<version>-<abi>.apk for each CPU type and fast-launcher-<version>.apk (universal), each with
 # a .sha256 file. The tag must match versionName in app/build.gradle.kts.
 #
 # Needs these secrets in the "release" environment, which only v* tags should deploy to
@@ -101,7 +101,7 @@ jobs:
             apk="$dir/app-$abi-release.apk"
             [ -f "$apk" ] || { echo "::error::Missing $apk"; ls "$dir"; exit 1; }
             "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$apk"
-            if [ "$abi" = universal ]; then out="Blink-AI-$VERSION.apk"; else out="Blink-AI-$VERSION-$abi.apk"; fi
+            if [ "$abi" = universal ]; then out="fast-launcher-$VERSION.apk"; else out="fast-launcher-$VERSION-$abi.apk"; fi
             if [ "$abi" != universal ]; then python3 scripts/check-apk-size.py "$apk"; fi
             cp "$apk" "release-artifact/$out"
             (cd release-artifact && sha256sum "$out" > "$out.sha256")
@@ -153,10 +153,10 @@ jobs:
           VERSION: ${{ needs.build.outputs.version }}
         run: |
           sha256sum --check -- *.sha256
-          gh release create "$GITHUB_REF_NAME" Blink-AI-*.apk Blink-AI-*.apk.sha256 \
+          gh release create "$GITHUB_REF_NAME" fast-launcher-*.apk fast-launcher-*.apk.sha256 \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
             --draft \
-            --title "Blink AI $VERSION" \
+            --title "fast-launcher $VERSION" \
             --generate-notes
           gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest

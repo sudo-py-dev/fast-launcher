@@ -1,8 +1,8 @@
-Blink AI: App license
+fast-launcher: App license
 
 Copyright © 2026 Blink AI contributors. All rights reserved.
 
-Blink AI’s original application code and branding are proprietary. No permission is granted to copy, modify, redistribute or sublicense them except as required by applicable law or with written permission from the rights holders. You may install and use authorized copies of the app for its intended purpose.
+fast-launcher’s original application code and branding are proprietary. No permission is granted to copy, modify, redistribute or sublicense them except as required by applicable law or with written permission from the rights holders. You may install and use authorized copies of the app for its intended purpose.
 
 Third-party components retain their respective licenses. Those licenses, including the MASSIVE dataset attribution, are listed separately in Third-party notices. This notice does not restrict any rights granted by those third-party licenses.
 

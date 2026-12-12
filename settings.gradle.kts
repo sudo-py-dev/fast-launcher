@@ -23,7 +23,7 @@ dependencyResolutionManagement {
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
-rootProject.name = "blink-ai"
+rootProject.name = "fast-launcher"
 
 include(":app")
 include(":feature:launcher")

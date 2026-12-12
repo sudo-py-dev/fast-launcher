@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_default_title">Make Blink AI your home screen</string>
-    <string name="home_default_body">Blink AI can only open apps in one touch when it is your default home app.</string>
+    <string name="home_default_title">Make fast-launcher your home screen</string>
+    <string name="home_default_body">fast-launcher can only open apps in one touch when it is your default home app.</string>
     <string name="home_default_action">Set as default</string>
 
     <string name="drawer_search_hint">Search phone</string>
@@ -62,7 +62,7 @@
     <string name="settings_left_handed_hint">Mirror the arc and move the letter rail to the left edge</string>
     <string name="settings_reset_learning">Reset learning</string>
     <string name="settings_reset_learning_hint">Suggestions start over</string>
-    <string name="settings_reset_confirm">Blink AI will forget what it learned about your launches. Pins, hidden apps and home stay as they are.</string>
+    <string name="settings_reset_confirm">fast-launcher will forget what it learned about your launches. Pins, hidden apps and home stay as they are.</string>
     <string name="settings_grid">Home grid</string>
     <string name="grid_comfortable">Comfortable</string>
     <string name="grid_standard">Standard</string>
@@ -84,18 +84,18 @@
     <string name="settings_dots_hint">Uses notification access. Only which app notified and when, never the text.</string>
     <string name="settings_hidden_apps">Hidden apps</string>
     <string name="settings_unhide">Unhide</string>
-    <string name="settings_about_body">Blink AI learns on this phone and has no Internet permission.</string>
-    <string name="onboarding_home_title">Make Blink AI your home</string>
-    <string name="onboarding_home_body">Blink AI opens apps in one touch from the home screen, so it needs to be your default home app.</string>
-    <string name="onboarding_home_done">Done. Blink AI is your home app.</string>
+    <string name="settings_about_body">fast-launcher learns on this phone and has no Internet permission.</string>
+    <string name="onboarding_home_title">Make fast-launcher your home</string>
+    <string name="onboarding_home_body">fast-launcher opens apps in one touch from the home screen, so it needs to be your default home app.</string>
+    <string name="onboarding_home_done">Done. fast-launcher is your home app.</string>
     <string name="onboarding_usage_title">Better suggestions from day one</string>
-    <string name="onboarding_usage_body">Optional: let Blink AI learn from apps you open outside it. It stays on this phone.</string>
+    <string name="onboarding_usage_body">Optional: let fast-launcher learn from apps you open outside it. It stays on this phone.</string>
     <string name="onboarding_usage_action">Open usage access</string>
-    <string name="onboarding_assistant_title">Blink AI as your assistant</string>
+    <string name="onboarding_assistant_title">fast-launcher as your assistant</string>
     <string name="onboarding_assistant_body">Optional: hold the power button in any app and say a command, like “Call Mom”.</string>
-    <string name="onboarding_assistant_how">On the next screen, tap Digital assistant app and choose Blink AI.</string>
+    <string name="onboarding_assistant_how">On the next screen, tap Digital assistant app and choose fast-launcher.</string>
     <string name="onboarding_assistant_action">Open assistant settings</string>
-    <string name="onboarding_assistant_done">Done. Blink AI is your assistant. Hold the power button to try it.</string>
+    <string name="onboarding_assistant_done">Done. fast-launcher is your assistant. Hold the power button to try it.</string>
     <string name="onboarding_layout_title">Pick a layout</string>
     <string name="onboarding_layout_body">How many apps fit on a home page. You can change it later in Settings.</string>
     <string name="onboarding_arc_hint">Tip: press and hold anywhere on home, glide to an app, and let go.</string>
@@ -103,7 +103,7 @@
     <string name="onboarding_next">Next</string>
     <string name="onboarding_start">Start</string>
     <string name="home_arc_hint">Hold anywhere and glide to an app · hold still for widgets</string>
-    <string name="usage_reask_title">Let Blink AI learn from all your launches?</string>
+    <string name="usage_reask_title">Let fast-launcher learn from all your launches?</string>
     <string name="usage_reask_body">Usage access lets it learn from apps you open elsewhere too, and it stays on this phone.</string>
     <string name="usage_reask_no">Not now</string>
     <string name="usage_reask_yes">Allow</string>
@@ -112,8 +112,8 @@
     <string name="drawer_private_locked">Private space is locked</string>
     <string name="drawer_private_unlock">Unlock</string>
     <string name="settings_usage">Usage access</string>
-    <string name="settings_usage_on">On: learns from launches outside Blink AI too</string>
-    <string name="settings_usage_off">Off: learns from Blink AI launches only</string>
+    <string name="settings_usage_on">On: learns from launches outside fast-launcher too</string>
+    <string name="settings_usage_off">Off: learns from fast-launcher launches only</string>
     <string name="settings_stats">Your stats</string>
     <string name="settings_stats_hint">Time to launch, suggestion hit rate, slot changes</string>
     <string name="icon_pack_none">App icons</string>
@@ -122,12 +122,12 @@
     <string name="settings_backup">Back up layout</string>
     <string name="settings_backup_hint">Save home, dock and settings to a file</string>
     <string name="settings_restore">Restore layout</string>
-    <string name="settings_restore_hint">Load a Blink AI layout file</string>
+    <string name="settings_restore_hint">Load a fast-launcher layout file</string>
     <string name="backup_done">Layout saved.</string>
     <string name="restore_done">Layout restored.</string>
     <string name="restore_failed">That file could not be used.</string>
     <string name="settings_crash_log">Bug reports</string>
-    <string name="settings_crash_log_hint">See, share or delete errors Blink AI recorded on this phone</string>
+    <string name="settings_crash_log_hint">See, share or delete errors fast-launcher recorded on this phone</string>
     <string name="dialog_ok">OK</string>
     <string name="stats_median">Median time to launch</string>
     <string name="stats_p95">95th percentile</string>
@@ -141,7 +141,7 @@
     <string name="stats_fit_kept">kept previous</string>
     <string name="stats_source_value">%1$d · median %2$s · P95 %3$s</string>
     <string name="stats_seconds">%1$.2f s</string>
-    <string name="source_gesture">Blink AI gesture</string>
+    <string name="source_gesture">fast-launcher gesture</string>
     <string name="source_rail">Letter rail</string>
     <string name="source_dock">Home &amp; dock</string>
     <string name="source_search">Search</string>
@@ -149,7 +149,7 @@
     <string name="source_widget">Widget</string>
     <string name="source_shortcut">Shortcut</string>
     <string name="source_row">Suggestion row</string>
-    <string name="source_usage">Outside Blink AI</string>
+    <string name="source_usage">Outside fast-launcher</string>
     <string name="onboarding_practice">Try it here: press and hold, glide to an app, let go</string>
     <string name="onboarding_practice_done">That’s all it takes.</string>
     <string name="search_clear">Clear search</string>
@@ -170,7 +170,7 @@
         <item quantity="one">%1$d launch</item>
         <item quantity="other">%1$d launches</item>
     </plurals>
-    <string name="contacts_prompt">Find people too: allow Blink AI to search your contacts. They stay on this phone.</string>
+    <string name="contacts_prompt">Find people too: allow fast-launcher to search your contacts. They stay on this phone.</string>
     <string name="search_setting_panel">Quick panel, opens over home</string>
     <string name="chip_notifications">Notifications</string>
     <string name="settings_auto_open">Open while typing</string>
@@ -198,8 +198,8 @@
     <string name="voice_confirm_message">Choose a person and number to open a message draft.</string>
     <string name="voice_contacts_denied">Contacts access was not granted. Say a phone number, or allow access in app settings.</string>
     <string name="voice_mic_denied">Microphone access was not granted. Allow it in app settings to use voice commands.</string>
-    <string name="voice_model_missing">The offline speech model for this language is missing. Download it in Speech settings, or turn on the phone speech service in Blink AI settings.</string>
-    <string name="voice_unavailable">Offline speech is not available on this phone. Turn on the phone speech service in Blink AI settings.</string>
+    <string name="voice_model_missing">The offline speech model for this language is missing. Download it in Speech settings, or turn on the phone speech service in fast-launcher settings.</string>
+    <string name="voice_unavailable">Offline speech is not available on this phone. Turn on the phone speech service in fast-launcher settings.</string>
     <string name="voice_no_speech">No speech was recognized. Tap the mic and try again.</string>
     <string name="voice_speech_failed">Speech recognition could not finish. Try again.</string>
     <string name="voice_speech_settings_hint">Choose the speech service and download offline languages</string>
@@ -209,9 +209,9 @@
     <string name="voice_device_mode_hint">More languages, but audio may be sent online</string>
     <string name="voice_device_unavailable">No speech service is available. Enable a speech recognition service in device settings.</string>
     <string name="voice_device_language_missing">The speech service does not support this language. Choose another service in Speech settings.</string>
-    <string name="voice_network_failed">The speech service could not connect. Check the connection, or turn off the phone speech service in Blink AI settings to use an offline model.</string>
+    <string name="voice_network_failed">The speech service could not connect. Check the connection, or turn off the phone speech service in fast-launcher settings to use an offline model.</string>
     <string name="rename_restore">Restore original name</string>
-    <string name="settings_learned">What Blink AI learned</string>
+    <string name="settings_learned">What fast-launcher learned</string>
     <string name="settings_learned_hint">Launches per app, pins, and apps never to suggest</string>
     <string name="learned_empty">Nothing learned yet. Open a few apps and check back.</string>
     <plurals name="learned_launches">
@@ -221,7 +221,7 @@
     <string name="learned_pinned">Pinned to slot %1$d</string>
     <string name="learned_unpin">Unpin %1$s</string>
     <string name="learned_suggest">Suggest %1$s</string>
-    <string name="onboarding_usage_done">Usage access is on. Blink AI can learn from all your launches.</string>
+    <string name="onboarding_usage_done">Usage access is on. fast-launcher can learn from all your launches.</string>
     <string name="edit_theme">Theme</string>
     <string name="stats_group_time">Time to launch</string>
     <string name="stats_group_suggestions">Suggestions</string>
@@ -295,7 +295,7 @@
     <string name="bug_reports_title">Bug reports</string>
     <string name="bug_report_title">Bug report</string>
     <string name="bug_reports_empty_title">No bug reports</string>
-    <string name="bug_reports_empty_body">If Blink AI crashes or recovers from an error, the details show up here so you can send them.</string>
+    <string name="bug_reports_empty_body">If fast-launcher crashes or recovers from an error, the details show up here so you can send them.</string>
     <string name="bug_reports_privacy">Reports stay on this phone until you share them. They include device details, app versions and error traces. Error messages may contain contextual information; review reports before sharing.</string>
     <string name="bug_report_kind">Type</string>
     <string name="bug_report_kind_crash">Crash</string>
@@ -315,7 +315,7 @@
     <string name="bug_report_delete">Delete</string>
     <string name="bug_reports_delete_all">Delete all</string>
     <string name="bug_reports_delete_all_confirm">Delete every bug report on this phone? This can’t be undone.</string>
-    <string name="bug_report_app">Blink AI version</string>
+    <string name="bug_report_app">fast-launcher version</string>
     <string name="bug_report_installer">Installed from</string>
     <string name="bug_report_voice_model">Voice model</string>
     <string name="bug_report_android">Android</string>
@@ -324,7 +324,7 @@
     <string name="bug_report_rom">System build</string>
     <string name="bug_report_abi">Processor</string>
     <string name="bug_report_memory">Memory</string>
-    <string name="bug_report_heap">Blink AI memory</string>
+    <string name="bug_report_heap">fast-launcher memory</string>
     <string name="bug_report_storage">Free storage</string>
     <string name="bug_report_screen">Screen</string>
     <string name="bug_report_theme">Theme</string>
@@ -343,10 +343,10 @@
     <string name="voice_reply_greeting_evening">Good evening! What can I do for you?</string>
     <string name="voice_reply_how_are_you">I’m ready to help. What can I do for you?</string>
     <string name="voice_reply_thanks">You’re welcome!</string>
-    <string name="voice_reply_name">I’m Blink AI, your phone’s launcher assistant.</string>
+    <string name="voice_reply_name">I’m fast-launcher, your phone’s launcher assistant.</string>
     <string name="voice_reply_help">You can ask me to open an app, call someone, set a timer, check the time, or play music. What would you like to do?</string>
     <string name="settings_privacy_policy">Privacy policy</string>
     <string name="settings_app_license">App license</string>
     <string name="settings_third_party">Third-party notices</string>
-    <string name="settings_support_contact">Blink AI support and privacy: sudopydev@gmail.com</string>
+    <string name="settings_support_contact">fast-launcher support and privacy: sudopydev@gmail.com</string>
 </resources>

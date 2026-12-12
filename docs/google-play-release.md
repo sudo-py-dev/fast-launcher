@@ -1,4 +1,4 @@
-# Blink AI Google Play release
+# fast-launcher Google Play release
 
 Release: 0.0.1 (version code 1), package `com.blink.launcher`, target API 36.
 The signed bundle is built from the current working tree.
@@ -11,7 +11,7 @@ Publish `privacy-policy.html` on a permanent, public HTTPS page (no login, geobl
 
 ## Play Console declarations to complete
 
-- Complete Data safety using the shipped build and actual speech providers. On-device-only processing is not off-device collection. Do not blindly declare “no data collected” solely because Blink AI lacks Internet permission: optional delegated speech, support emails and explicitly shared diagnostics need review against Google’s definitions and exceptions.
+- Complete Data safety using the shipped build and actual speech providers. On-device-only processing is not off-device collection. Do not blindly declare “no data collected” solely because fast-launcher lacks Internet permission: optional delegated speech, support emails and explicitly shared diagnostics need review against Google’s definitions and exceptions.
 - No account creation, ads, analytics, in-app purchases or backend is implemented. Account deletion requirements should be answered according to that behavior, not by inventing an account flow.
 - Complete content rating, target audience, app access instructions and ads declaration. Choose the actual intended audience; this build has not been prepared as a child-directed app.
 - Explain contacts (people search and commands), microphone (user-started recognition), optional direct calls, usage access (on-device predictions) and notification access (dots and predictions). No SMS/call-log or broad `QUERY_ALL_PACKAGES` permission is requested.

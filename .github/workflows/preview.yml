@@ -41,17 +41,17 @@ jobs:
         run: |
           ./gradlew -PblinkPreview=true :app:assembleDebug
           mkdir preview
-          cp app/build/outputs/apk/debug/app-universal-debug.apk preview/Blink-AI-preview.apk
+          cp app/build/outputs/apk/debug/app-universal-debug.apk preview/fast-launcher-preview.apk
           cd preview
-          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging Blink-AI-preview.apk > apk-info
+          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging fast-launcher-preview.apk > apk-info
           grep -q "^package: name='com.blink.launcher.preview' " apk-info
-          grep -q "^application: label='Blink AI Preview' " apk-info
+          grep -q "^application: label='fast-launcher Preview' " apk-info
           rm apk-info
-          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump xmltree Blink-AI-preview.apk AndroidManifest.xml > manifest-tree
+          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump xmltree fast-launcher-preview.apk AndroidManifest.xml > manifest-tree
           python3 "$GITHUB_WORKSPACE/scripts/check-preview-manifest.py" manifest-tree
           rm manifest-tree
-          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs Blink-AI-preview.apk
-          sha256sum Blink-AI-preview.apk > Blink-AI-preview.apk.sha256
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs fast-launcher-preview.apk
+          sha256sum fast-launcher-preview.apk > fast-launcher-preview.apk.sha256
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: blink-preview
@@ -75,11 +75,11 @@ jobs:
           COMMIT: ${{ needs.build.outputs.commit }}
         run: |
           set -euo pipefail
-          sha256sum --check Blink-AI-preview.apk.sha256
+          sha256sum --check fast-launcher-preview.apk.sha256
           if gh release view preview --repo "$GITHUB_REPOSITORY"; then
             gh release delete preview --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
           fi
-          gh release create preview Blink-AI-preview.apk Blink-AI-preview.apk.sha256 \
+          gh release create preview fast-launcher-preview.apk fast-launcher-preview.apk.sha256 \
             --repo "$GITHUB_REPOSITORY" --prerelease --target "$COMMIT" \
-            --title 'Blink AI Preview' \
-            --notes "Debug build of $COMMIT. Installs separately as Blink AI Preview; select your preferred default Home app after testing."
+            --title 'fast-launcher Preview' \
+            --notes "Debug build of $COMMIT. Installs separately as fast-launcher Preview; select your preferred default Home app after testing."
