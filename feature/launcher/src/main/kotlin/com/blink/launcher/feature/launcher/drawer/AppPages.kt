@@ -160,7 +160,7 @@ private fun AppPagesGrid(
     val appsByPage =
         remember(ordered, positions, capacity, active, draggedApp?.key) {
             ordered.withIndex().groupBy { (originalIndex, app) ->
-                val lifted = active && app.key == draggedApp?.key
+                val lifted = active && app.key == draggedApp.key
                 val shownIndex = if (lifted) originalIndex else positions.getValue(app.key.flatten())
                 shownIndex / capacity
             }
@@ -228,7 +228,7 @@ private fun AppPagesGrid(
                         }
                         // Keep the lifted source mounted on its original page until pointer release.
                         appsByPage[page].orEmpty().forEach { (originalIndex, app) ->
-                            val lifted = active && app.key == draggedApp?.key
+                            val lifted = active && app.key == draggedApp.key
                             val shownIndex = if (lifted) originalIndex else positions.getValue(app.key.flatten())
                             key(app.key) {
                                 // Animate the cell index, not dp: a reorder glides, while the grid

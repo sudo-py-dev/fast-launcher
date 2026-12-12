@@ -41,7 +41,6 @@ import com.blink.launcher.feature.launcher.home.HitRegistry
 import com.blink.launcher.feature.launcher.home.HomeScreen
 import com.blink.launcher.feature.launcher.home.HomeUiState
 import com.blink.launcher.feature.launcher.home.ItemCallbacks
-import com.blink.launcher.feature.launcher.settings.SettingsCategory
 import com.blink.launcher.feature.launcher.settings.SettingsContent
 import com.blink.launcher.feature.launcher.settings.SettingsStatus
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -187,7 +186,7 @@ class ScreenshotTest {
 
     @Test fun settings() =
         variants("settings") {
-            SettingsContent(SettingsCategory.Launch, {}, {}, BlinkSettings(), emptyList(), SettingsStatus(), {}, {})
+            SettingsContent(null, {}, {}, BlinkSettings(), emptyList(), SettingsStatus(), {}, {})
         }
 
     @Test fun arc() =

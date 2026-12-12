@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -23,6 +24,8 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35], qualifiers = "en-w411dp-h891dp")
@@ -42,11 +45,11 @@ class SettingsControlsTest {
         compose.runOnIdle { assertEquals(AutoOpen.Off, settings.autoOpen) }
     }
 
-    @Test fun drawerControlsLiveUnderHome() {
+    @Test fun drawerControlsUpdateTheirPreferences() {
         var settings by mutableStateOf(BlinkSettings())
         compose.setContent {
             BlinkTheme {
-                SettingsContent(SettingsCategory.Home, {}, {}, settings, emptyList(), SettingsStatus(), { settings = it(settings) }, {})
+                SettingsContent(SettingsCategory.Drawer, {}, {}, settings, emptyList(), SettingsStatus(), { settings = it(settings) }, {})
             }
         }
         compose.onNodeWithText("Transparent app drawer").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
@@ -57,16 +60,22 @@ class SettingsControlsTest {
         compose.runOnIdle { assertFalse(settings.drawerSuggestions) }
     }
 
-    @Test fun navigationRemainsAvailableWhileChangingSections() {
-        var category by mutableStateOf(SettingsCategory.Launch)
+    @Test fun listOpensAPageAndBackReturnsToTheList() {
+        var category by mutableStateOf<SettingsCategory?>(null)
+        var left = false
         compose.setContent {
             BlinkTheme {
-                SettingsLayout(category, { category = it }, {}) {}
+                SettingsLayout(category, { category = it }, { left = true }) {}
             }
         }
         compose.onNodeWithText("Search").performClick()
         compose.runOnIdle { assertEquals(SettingsCategory.Search, category) }
-        compose.onNodeWithText("Launch").performClick()
-        compose.runOnIdle { assertEquals(SettingsCategory.Launch, category) }
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.runOnIdle {
+            assertNull(category)
+            assertFalse(left)
+        }
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.runOnIdle { assertTrue(left) }
     }
 }

@@ -176,7 +176,7 @@ fun Modifier.itemGestures(
                 }
 
                 MOVED -> {
-                    Unit
+                    return@awaitEachGesture
                 }
 
                 else -> {

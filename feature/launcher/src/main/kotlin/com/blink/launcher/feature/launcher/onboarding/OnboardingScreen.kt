@@ -185,12 +185,6 @@ fun OnboardingContent(
                             )
                         }
                         Spacer(Modifier.height(tokens.spaceL))
-                        Text(
-                            stringResource(R.string.onboarding_step, shown + 1, STEPS),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Spacer(Modifier.height(tokens.spaceS))
                         when (shown) {
                             0 -> {
                                 Title(R.string.onboarding_home_title)
@@ -244,7 +238,7 @@ fun OnboardingContent(
                                     label = { stringResource(it.drawerLabelRes()) },
                                     onSelect = { onDrawer(drawer.copy(layout = it)) },
                                 )
-                                SwitchLine(R.string.settings_keyboard_on_open, R.string.settings_keyboard_on_open_hint, drawer.keyboard) {
+                                SwitchLine(R.string.settings_keyboard_on_open, null, drawer.keyboard) {
                                     onDrawer(drawer.copy(keyboard = it))
                                 }
                                 SwitchLine(
@@ -306,7 +300,7 @@ private fun Body(res: Int) =
 @Composable
 private fun SwitchLine(
     title: Int,
-    hint: Int,
+    hint: Int?,
     checked: Boolean,
     onChange: (Boolean) -> Unit,
 ) {
@@ -319,7 +313,9 @@ private fun SwitchLine(
     ) {
         Column(Modifier.weight(1f)) {
             Text(stringResource(title), style = MaterialTheme.typography.bodyLarge)
-            Text(stringResource(hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (hint != null) {
+                Text(stringResource(hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
         Switch(checked = checked, onCheckedChange = null, modifier = Modifier.padding(start = BlinkTheme.tokens.spaceM))
     }

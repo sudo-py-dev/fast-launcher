@@ -408,8 +408,8 @@ class ScreenGalleryTest {
 
     @Test fun settingsScreens() {
         val hidden = listOf(apps[9])
-        SettingsCategory.entries.forEachIndexed { i, category ->
-            shot("2${i}_settings_${category.name.lowercase()}") {
+        (listOf(null) + SettingsCategory.entries).forEachIndexed { i, category ->
+            shot("20${'a' + i}_settings_${category?.name?.lowercase() ?: "main"}") {
                 SettingsContent(
                     category,
                     {},
